@@ -1,0 +1,272 @@
+/* ========== SPLASH SCREEN (SIMPLIFIED) ========== */
+#splashScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0a0a 0%, #0d0d1a 100%);
+    z-index: 20000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    overflow: hidden;
+}
+
+#splashScreen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.splash-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(0,102,255,0.05), transparent);
+    pointer-events: none;
+}
+
+.splash-content {
+    text-align: center;
+    z-index: 10;
+    animation: fadeInUp 0.6s ease;
+}
+
+/* Typing Effect */
+.typing-container {
+    min-height: 100px;
+}
+
+.typing-text {
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #0066ff, #00ff88);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+/* Welcome Button */
+.welcome-btn {
+    background: linear-gradient(135deg, #0066ff, #00ff88);
+    color: #0a0a0a;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin: 1rem 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.welcome-btn:hover {
+    transform: scale(1.03);
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+}
+
+.splash-instruction {
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.splash-instruction i {
+    margin-right: 5px;
+    color: #0066ff;
+}
+
+/* Simplified Floating Soccer Balls (3 only) */
+.floating-balls-splash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.soccer-ball {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,0.1), 0 0 0 2px black, 0 0 0 3px white;
+    animation: floatBall 6s ease-in-out infinite;
+}
+
+.soccer-ball::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(45deg, black 0px, black 4px, transparent 4px, transparent 12px);
+    border-radius: 50%;
+}
+
+.ball-1 { top: 15%; left: 10%; width: 45px; height: 45px; animation-delay: 0s; }
+.ball-2 { top: 65%; right: 12%; width: 35px; height: 35px; animation-delay: 1s; }
+.ball-3 { bottom: 20%; left: 20%; width: 40px; height: 40px; animation-delay: 0.5s; }
+
+@keyframes floatBall {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* CSS Pixel Art Dragon */
+.dragon-container {
+    position: fixed;
+    bottom: 20px;
+    left: -180px;
+    width: 180px;
+    height: 80px;
+    z-index: 15;
+    animation: walkAcross 10s linear infinite;
+}
+
+.pixel-dragon {
+    position: relative;
+    width: 100px;
+    height: 70px;
+    image-rendering: crisp-edges;
+}
+
+.dragon-body {
+    position: absolute;
+    width: 50px;
+    height: 35px;
+    background: #2d8a4e;
+    bottom: 10px;
+    left: 15px;
+    box-shadow: 0 0 0 2px #1a5c34, 0 -8px 0 0 #2d8a4e, -8px 0 0 0 #1a5c34, 8px 0 0 0 #1a5c34, 16px 0 0 0 #1a5c34, 24px 0 0 0 #1a5c34, 32px 0 0 0 #1a5c34, 0 -16px 0 0 #2d8a4e, 8px -16px 0 0 #2d8a4e, 16px -16px 0 0 #2d8a4e, 24px -16px 0 0 #2d8a4e, 32px -16px 0 0 #2d8a4e, 40px -16px 0 0 #2d8a4e;
+}
+
+.dragon-head {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: #3abf6e;
+    bottom: 12px;
+    left: 68px;
+    box-shadow: 0 0 0 2px #1a5c34;
+}
+
+.dragon-eye {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: yellow;
+    top: 6px;
+    left: 16px;
+    box-shadow: 0 0 0 1px black;
+    animation: blink 3s infinite;
+}
+
+.dragon-wing {
+    position: absolute;
+    width: 30px;
+    height: 25px;
+    background: #5ed48a;
+    top: -12px;
+    left: 28px;
+    clip-path: polygon(0% 100%, 20% 0%, 80% 0%, 100% 100%);
+    animation: flapWings 0.3s ease-in-out infinite;
+}
+
+.dragon-tail {
+    position: absolute;
+    width: 25px;
+    height: 12px;
+    background: #2d8a4e;
+    bottom: 5px;
+    left: -12px;
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+    animation: wagTail 0.5s ease-in-out infinite;
+}
+
+.dragon-leg {
+    position: absolute;
+    width: 10px;
+    height: 12px;
+    background: #1a5c34;
+    bottom: -8px;
+    animation: walk 0.3s ease-in-out infinite;
+}
+
+.leg-front { left: 58px; }
+.leg-back { left: 22px; animation-delay: 0.15s; }
+
+/* Animations */
+@keyframes walkAcross {
+    0% { left: -180px; }
+    100% { left: 100%; }
+}
+
+@keyframes flapWings {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.5); }
+}
+
+@keyframes wagTail {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(12deg); }
+}
+
+@keyframes walk {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Main Content Visibility */
+#mainContent {
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s 0.5s, opacity 0.5s ease;
+}
+
+#mainContent.visible {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s 0s, opacity 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .typing-text { font-size: 1.8rem; }
+    .welcome-btn { padding: 10px 25px; font-size: 0.9rem; }
+    .dragon-container { transform: scale(0.6); left: -120px; }
+    .soccer-ball { transform: scale(0.7); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dragon-container, .soccer-ball { animation: none; display: none; }
+}

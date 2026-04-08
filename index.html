@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PureAxis Clothing - Premium Sportswear</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="skeleton-loader.css">
+    <link rel="stylesheet" href="splash.css">
+</head>
+<body>
+
+<!-- ========== SPLASH SCREEN (SIMPLIFIED) ========== -->
+<div id="splashScreen">
+    <div class="splash-overlay"></div>
+    
+    <div class="splash-content">
+        <div class="typing-container">
+            <h1 class="typing-text" id="typingText"></h1>
+        </div>
+        
+        <button id="welcomeBtn" class="welcome-btn">
+            <i class="fas fa-door-open"></i> Enter PureAxis
+            <i class="fas fa-arrow-right"></i>
+        </button>
+        
+        <div class="splash-instruction">
+            <i class="fas fa-mouse-pointer"></i> Scroll or click to enter
+        </div>
+    </div>
+    
+    <!-- Floating Soccer Balls (Simplified) -->
+    <div class="floating-balls-splash">
+        <div class="soccer-ball ball-1"></div>
+        <div class="soccer-ball ball-2"></div>
+        <div class="soccer-ball ball-3"></div>
+    </div>
+    
+    <!-- CSS Pixel Art Dragon -->
+    <div class="dragon-container">
+        <div class="pixel-dragon">
+            <div class="dragon-body"></div>
+            <div class="dragon-head">
+                <div class="dragon-eye"></div>
+            </div>
+            <div class="dragon-wing"></div>
+            <div class="dragon-tail"></div>
+            <div class="dragon-leg leg-front"></div>
+            <div class="dragon-leg leg-back"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MAIN WEBSITE CONTENT ========== -->
+<div id="mainContent">
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i> PureAxis
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="jersey.html">Jersey</a></li>
+                <li><a href="view-order.html">View Order</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="view-order.html">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="navCartCount">0</span>
+                </a>
+                <a href="admin.html">
+                    <i class="fas fa-user-shield"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Animated Text (No Images) -->
+    <section class="hero-animated">
+        <div class="hero-animated-container">
+            <div class="hero-badge">PREMIUM SPORTSWEAR</div>
+            <h1 class="hero-title">
+                <span class="hero-title-main">PureAxis</span>
+                <span class="hero-title-sub">Clothing</span>
+            </h1>
+            
+            <!-- Animated Text Rotator -->
+            <div class="animated-text-container">
+                <div class="animated-text" id="animatedText"></div>
+                <div class="animated-text-cursor">|</div>
+            </div>
+            
+            <p class="hero-description">Official jerseys • Premium quality • Worldwide shipping</p>
+            
+            <div class="hero-badges">
+                <span class="hero-badge"><i class="fas fa-trophy"></i> 5000+ Customers</span>
+                <span class="hero-badge"><i class="fas fa-globe"></i> 50+ Countries</span>
+                <span class="hero-badge"><i class="fas fa-shield-alt"></i> 100% Authentic</span>
+            </div>
+            
+            <a href="jersey.html" class="cta-btn-hero">
+                <i class="fas fa-tshirt"></i> Shop Collection
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        
+        <!-- Decorative floating elements -->
+        <div class="hero-floating-elements">
+            <div class="floating-element e1"><i class="fas fa-futbol"></i></div>
+            <div class="floating-element e2"><i class="fas fa-trophy"></i></div>
+            <div class="floating-element e3"><i class="fas fa-star"></i></div>
+        </div>
+    </section>
+
+    <!-- Loading Animation Container -->
+    <div id="loadingOverlay" style="display: none;">
+        <div class="loading-animation-container">
+            <canvas id="cuteLoader" width="200" height="200"></canvas>
+            <p class="loading-text">Kicking up the best jerseys for you...</p>
+        </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <h2 class="section-title">ALL SPORT SHIRT HERE</h2>
+        <div class="products-grid" id="featuredProducts">
+            <div class="skeleton-grid">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT PREVIEW SECTION ========== -->
+    <section class="contact-preview-section">
+        <div class="contact-preview-container">
+            <div class="contact-preview-header">
+                <h2 class="gradient-text">Get In Touch</h2>
+                <p>We'd love to hear from you</p>
+            </div>
+            
+            <div class="contact-preview-grid">
+                <!-- Contact Form -->
+                <div class="contact-form-card">
+                    <h3><i class="fas fa-envelope"></i> Send us a message</h3>
+                    <form id="homepageContactForm">
+                        <div class="contact-form-group">
+                            <input type="text" id="homepageName" placeholder="Your Name" required>
+                        </div>
+                        <div class="contact-form-group">
+                            <input type="email" id="homepageEmail" placeholder="Your Email" required>
+                        </div>
+                        <div class="contact-form-group">
+                            <textarea id="homepageMessage" placeholder="Your Message..." required></textarea>
+                        </div>
+                        <button type="submit" class="contact-submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="social-links-card">
+                    <h3><i class="fas fa-share-alt"></i> Connect With Us</h3>
+                    <div class="social-icons-preview">
+                        <a href="https://t.me/pureaxisclothing" target="_blank" class="social-icon telegram">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" target="_blank" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" target="_blank" class="social-icon whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                        <i class="fas fa-envelope"></i> support@pureaxis.com<br>
+                        <i class="fas fa-phone"></i> +855 12 345 678
+                    </p>
+                    <a href="contact.html" class="contact-link">
+                        Visit full contact page <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Business Hours -->
+                <div class="hours-card-preview">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <div class="hours-list">
+                        <div class="hour-item">
+                            <span class="hour-day">Monday - Friday:</span>
+                            <span class="hour-time">9:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="hour-day">Saturday:</span>
+                            <span class="hour-time">10:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hour-item">
+                            <span class="hour-day">Sunday:</span>
+                            <span class="hour-time">Closed</span>
+                        </div>
+                    </div>
+                    <div class="contact-footer-link">
+                        <a href="contact.html">
+                            <i class="fas fa-comments"></i> Chat on Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- ========== DEVELOPER SECTION - TERMINAL STYLE ========== -->
+    <section class="developer-section" id="developerSection">
+        <div class="developer-container">
+            <!-- Terminal Header -->
+            <div class="terminal-header">
+                <div class="terminal-dot red"></div>
+                <div class="terminal-dot yellow"></div>
+                <div class="terminal-dot green"></div>
+                <div class="terminal-title">developer@pureaxis:~</div>
+            </div>
+            
+            <!-- Terminal Body -->
+            <div class="terminal-body">
+                <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span class="terminal-command">whoami</span>
+                </div>
+                <div class="terminal-output">
+                    <span class="developer-name">Developer JJ</span>
+                    <span class="developer-role">└─ $> Developer & Stock Controller</span>
+                </div>
+                
+                <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span class="terminal-command">cat about.txt</span>
+                </div>
+                <div class="terminal-output">
+                    <div class="developer-grid">
+                        <!-- Anime Avatar -->
+                        <div class="developer-avatar">
+                            <img src="images/Kitty.jpg" 
+                                 alt="Developer Avatar" 
+                                 class="avatar-image"
+                                 id="developerAvatar">
+                            <div class="avatar-label">CAT-DEVELOPER</div>
+                        </div>
+                        
+                        <div class="developer-info">
+                            <div class="developer-bio">
+                                This is my first website I deploy! 🚀<br>
+                                I'm passionate about coding, football, and creating awesome web experiences.
+                                PureAxis Clothing is built from scratch to help fans find premium jerseys easily.
+                            </div>
+                            
+                            <!-- Skills Section -->
+                            <div class="skills-section">
+                                <div class="skills-title">
+                                    <i class="fas fa-code"></i> skills.list
+                                </div>
+                                <div class="skills-tags">
+                                    <span class="skill-tag">HTML5</span>
+                                    <span class="skill-tag">CSS3</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">React JS</span>
+                                    <span class="skill-tag">GitHub</span>
+                                    <span class="skill-tag">Supabase</span>
+                                    <span class="skill-tag">Firebase</span>
+                                    <span class="skill-tag">SQL</span>
+                                    <span class="skill-tag">JSON</span>
+                                    <span class="skill-tag">C#</span>
+                                    <span class="skill-tag">C++</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Social Link -->
+                            <div class="developer-social">
+                                <div class="terminal-line">
+                                    <span class="terminal-prompt">$</span>
+                                    <span class="terminal-command">open --social</span>
+                                </div>
+                                <a href="https://t.me/jj_jame" target="_blank" class="social-link-terminal">
+                                    <i class="fab fa-telegram"></i> @jj_jame
+                                    <span class="terminal-cursor"></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span class="terminal-command">echo "Thanks for visiting PureAxis!"</span>
+                </div>
+                <div class="terminal-output" style="border-left-color: #00aaff;">
+                    <span style="color: #00aaff;">Thanks for visiting PureAxis! ⚽💙</span>
+                </div>
+                
+                <div class="terminal-line">
+                    <span class="terminal-prompt">$</span>
+                    <span class="terminal-command">_</span>
+                    <span class="terminal-cursor"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <i class="fas fa-dragon"></i> PureAxis
+                </div>
+                <p class="footer-description">Premium sportswear for champions. Elevate your game with official jerseys and training wear.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="jersey.html">All Jerseys</a></li>
+                    <li><a href="jersey.html">Home Kits</a></li>
+                    <li><a href="jersey.html">Away Kits</a></li>
+                    <li><a href="jersey.html">Training Wear</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns Policy</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>Newsletter</h4>
+                <p class="newsletter-text">Get 10% off your first order</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 PureAxis Clothing. All rights reserved.</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa"></i>
+                <i class="fab fa-cc-mastercard"></i>
+                <i class="fab fa-cc-amex"></i>
+                <i class="fas fa-university"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mouse Trail Canvas -->
+    <canvas id="mouseTrail"></canvas>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-tshirt"></i> Product Details</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="loading-animation.js"></script>
+<script src="skeleton-loader.js"></script>
+<script src="splash.js"></script>
+
+<script>
+    // ========== ANIMATED TEXT ROTATOR FOR HERO SECTION ==========
+    const phrases = [
+        "Elevate Your Game",
+        "Define Your Style",
+        "Wear Your Passion",
+        "Live the Legacy"
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const animatedTextElement = document.getElementById('animatedText');
+    
+    function animateHeroText() {
+        if (!animatedTextElement) return;
+        
+        const currentPhrase = phrases[phraseIndex];
+        
+        if (isDeleting) {
+            animatedTextElement.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            animatedTextElement.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+        }
+        
+        if (!isDeleting && charIndex === currentPhrase.length) {
+            isDeleting = true;
+            setTimeout(animateHeroText, 2000);
+            return;
+        }
+        
+        if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            setTimeout(animateHeroText, 500);
+            return;
+        }
+        
+        const speed = isDeleting ? 50 : 100;
+        setTimeout(animateHeroText, speed);
+    }
+    
+    // Start hero text animation after splash
+    setTimeout(animateHeroText, 1000);
+    
+    // ========== NEWSLETTER FORM ==========
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert(`Thanks for subscribing! 10% discount code: PUREAXIS10`);
+                this.reset();
+            }
+        });
+    }
+    
+    // ========== HOMEPAGE CONTACT FORM ==========
+    const homepageContactForm = document.getElementById('homepageContactForm');
+    if (homepageContactForm) {
+        homepageContactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('homepageName').value;
+            const email = document.getElementById('homepageEmail').value;
+            const message = document.getElementById('homepageMessage').value;
+            
+            if (name && email && message) {
+                // You can integrate with Telegram API here
+                alert(`Thank you ${name}! We'll get back to you soon.`);
+                homepageContactForm.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+    }
+    
+    // ========== ADMIN SHORTCUT ==========
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'j') {
+            e.preventDefault();
+            window.open('admin.html', '_blank');
+        }
+    });
+</script>
+
+</body>
+</html>

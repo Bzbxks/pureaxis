@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jersey Collection - PureAxis Clothing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="skeleton-loader.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i> PureAxis
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jersey.html" class="active">Jersey</a></li>
+                <li><a href="view-order.html">View Order</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+    <a href="view-order.html">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="navCartCount">0</span>
+    </a>
+    <a href="admin.html">
+        <i class="fas fa-user-shield"></i>
+    </a>
+</div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1 class="gradient-text">Our Jersey Collection</h1>
+        <p>Premium quality • Official design</p>
+    </section>
+
+    <!-- Search Bar Only - NO FILTER BUTTONS -->
+    <div class="search-bar-only">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search jersey...">
+            <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <div class="products-container">
+        <div class="products-grid" id="allProductsGrid"></div>
+    </div>
+
+      <script src="script.js"></script>
+   <script src="skeleton-loader.js"></script>
+<script src="splash.js"></script>
+          <canvas id="mouseTrail"></canvas>
+    
+    <!-- BACK TO HOMEPAGE BUTTON - BOTTOM OF PAGE -->
+    <div style="text-align: center; padding: 2rem 1rem 3rem 1rem;">
+        <a href="index.html" class="back-home-btn-bottom" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #0066ff, #00ff88); padding: 12px 30px; border-radius: 50px; color: #0a0a0a; text-decoration: none; font-weight: bold; transition: all 0.3s;">
+            <i class="fas fa-arrow-left"></i> ← Back to Homepage
+        </a>
+    </div>
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'j') {
+                e.preventDefault();
+                window.open('admin.html', '_blank');
+            }
+        });
+    </script>
+
+    <!-- Product Modal Popup -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-tshirt"></i> Product Details</h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content loaded via JavaScript -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

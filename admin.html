@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - PureAxis Clothing (Cloud Database)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========== ADMIN PANEL STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #0066ff, #00ff88); border-radius: 10px; }
+
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #0066ff, #00ff88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: #0066ff; }
+        .nav-icons a {
+            color: #ff4444;
+            text-decoration: none;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 200px auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+        }
+        .login-container h2 { color: #0066ff; margin-bottom: 1rem; }
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            margin: 1rem 0;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        .password-input:focus { outline: none; border-color: #0066ff; }
+        .submit-btn {
+            background: linear-gradient(135deg, #0066ff, #00ff88);
+            color: #0a0a0a;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .submit-btn:hover { transform: scale(1.02); box-shadow: 0 5px 15px rgba(0,102,255,0.3); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .admin-content { display: none; }
+        .admin-container { max-width: 1400px; margin: 100px auto 50px; padding: 2rem; }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .admin-tab:hover { background: rgba(0,102,255,0.3); transform: translateY(-2px); }
+        .admin-tab.active { background: linear-gradient(135deg, #0066ff, #00ff88); color: #0a0a0a; }
+
+        .admin-section { display: none; animation: fadeIn 0.5s ease; }
+        .admin-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .add-product-form {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .add-product-form h2 { margin-bottom: 1.5rem; color: #0066ff; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #ccc; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #0066ff;
+            background: rgba(0,102,255,0.1);
+        }
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #aaa;
+            font-size: 0.75rem;
+        }
+
+        .products-table {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            overflow-x: auto;
+        }
+        .products-table h2 { margin-bottom: 1.5rem; color: #0066ff; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { background: rgba(0,102,255,0.2); color: #00ff88; }
+        tr:hover { background: rgba(255,255,255,0.05); }
+        .product-img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+        .action-buttons { display: flex; gap: 5px; }
+        .edit-btn, .delete-btn { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .edit-btn { background: #ffaa00; color: #0a0a0a; }
+        .delete-btn { background: #ff4444; color: white; }
+
+        .orders-section {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+        .order-card {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #00ff88;
+        }
+        .order-header { display: flex; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; }
+        .order-id { font-weight: bold; color: #00ff88; }
+        .order-date { color: #ccc; font-size: 0.85rem; }
+        .order-customer, .order-items { margin-bottom: 1rem; }
+        .order-total { font-size: 1.2rem; font-weight: bold; color: #00ff88; text-align: right; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; }
+
+        .success-msg, .error-msg { padding: 12px; border-radius: 10px; margin-bottom: 1rem; display: none; }
+        .success-msg { background: #00ff8822; border: 1px solid #00ff88; color: #00ff88; }
+        .error-msg { background: #ff444422; border: 1px solid #ff4444; color: #ff4444; }
+
+        .cloud-status {
+            display: inline-block;
+            background: #00ff8822;
+            border: 1px solid #00ff88;
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            margin-left: 1rem;
+        }
+        .cloud-status.online { color: #00ff88; }
+        .cloud-status.offline { color: #ffaa00; border-color: #ffaa00; }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #0a0a0a;
+            border-top-color: #0066ff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .admin-container { padding: 1rem; }
+            .admin-tab { padding: 8px 20px; font-size: 0.85rem; }
+            th, td { padding: 8px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginBox" class="login-container">
+    <h2><i class="fas fa-lock"></i> Admin Access</h2>
+    <p style="margin-bottom: 1rem;">Enter password to manage products (Live Cloud Sync)</p>
+    <input type="password" id="adminPassword" class="password-input" placeholder="Enter password">
+    <button onclick="checkPassword()" class="submit-btn">Login</button>
+    <p id="loginError" style="color: #ff4444; margin-top: 1rem; display: none;">Wrong password! Access denied.</p>
+</div>
+
+<div id="adminContent" class="admin-content">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i> PureAxis Admin
+                <span id="cloudStatus" class="cloud-status">☁️ Connecting...</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" target="_blank"><i class="fas fa-store"></i> View Store</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" onclick="logout()" style="color: #ff4444;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchTab('add')">
+                <i class="fas fa-plus-circle"></i> Add Product
+            </button>
+            <button class="admin-tab" onclick="switchTab('manage')">
+                <i class="fas fa-edit"></i> Manage Products
+            </button>
+            <button class="admin-tab" onclick="switchTab('orders')">
+                <i class="fas fa-truck"></i> View Orders
+            </button>
+        </div>
+
+        <div id="successMsg" class="success-msg"></div>
+        <div id="errorMsg" class="error-msg"></div>
+
+        <!-- ADD PRODUCT SECTION -->
+        <div id="addSection" class="admin-section active">
+            <div class="add-product-form">
+                <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <form id="productForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Product Name *</label>
+                            <input type="text" id="productName" required placeholder="e.g., Barcelona Home Jersey">
+                        </div>
+                        <div class="form-group">
+                            <label>Price ($) *</label>
+                            <input type="number" id="productPrice" required placeholder="89" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="productCategory">
+                                <option value="home">Home Jersey</option>
+                                <option value="away">Away Jersey</option>
+                                <option value="training">Training Wear</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Status *</label>
+                            <select id="productStock">
+                                <option value="in_stock">In Stock</option>
+                                <option value="low_stock">Low Stock</option>
+                                <option value="out_of_stock">Out of Stock</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity Left *</label>
+                            <input type="number" id="productQuantity" required placeholder="10" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Colors (comma separated)</label>
+                            <input type="text" id="productColors" placeholder="Red, Blue, Black" value="Red, Blue, Black">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sizes (comma separated)</label>
+                            <input type="text" id="productSizes" placeholder="S,M,L,XL,XXL" value="S,M,L,XL">
+                        </div>
+                        <div class="form-group">
+                            <label>Product Image URL *</label>
+                            <input type="text" id="productImageUrl" placeholder="https://placehold.co/400x500/0066ff/white?text=Product">
+                            <small>Use Imgur, Cloudinary, or any image hosting service. Right-click image → Copy image address</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Details</label>
+                        <textarea id="productDetails" placeholder="e.g., Official licensed product, breathable fabric..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitProductBtn">
+                        <i class="fas fa-cloud-upload-alt"></i> Add Product to Cloud
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MANAGE PRODUCTS SECTION -->
+        <div id="manageSection" class="admin-section">
+            <div class="products-table">
+                <h2><i class="fas fa-edit"></i> Manage Products</h2>
+                <div style="overflow-x: auto;">
+                    <table id="productsTable">
+                        <thead>
+                            <tr><th>Image</th><th>ID</th><th>Name</th><th>Price</th><th>Category</th><th>Stock</th><th>Quantity</th><th>Actions</th</tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr><td colspan="8" style="text-align: center;">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDERS SECTION -->
+        <div id="ordersSection" class="admin-section">
+            <div class="orders-section">
+                <h2><i class="fas fa-truck"></i> Customer Orders</h2>
+                <div id="ordersList">
+                    <p style="text-align: center; padding: 2rem;">Loading orders...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+<script src="skeleton-loader.js"></script>
+<script src="splash.js"></script>
+
+</body>
+</html>

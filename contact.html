@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - PureAxis Clothing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i> PureAxis
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="jersey.html">Jersey</a></li>
+                <li><a href="view-order.html">View Order</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+    <a href="view-order.html">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="navCartCount">0</span>
+    </a>
+    <a href="admin.html">
+        <i class="fas fa-user-shield"></i>
+    </a>
+</div>
+        </div>
+    </nav>
+        <!-- Back to Home Button (Top) -->
+    <div style="padding: 80px 1rem 0 1rem;">
+        <a href="index.html" class="back-home-btn" style="display: inline-flex; align-items: center; gap: 8px; background: rgba(0,102,255,0.2); border: 1px solid #0066ff; padding: 10px 20px; border-radius: 50px; color: white; text-decoration: none; transition: 0.3s;">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <section class="contact-hero-modern">
+        <div class="floating-balls">
+            <div class="ball ball1"></div>
+            <div class="ball ball2"></div>
+            <div class="ball ball3"></div>
+        </div>
+        <div class="contact-hero-content">
+            <h1 class="gradient-text animate-slide-up">Let's Connect</h1>
+            <p class="animate-slide-up delay-1">We're here to help you 24/7</p>
+        </div>
+    </section>
+
+    <div class="contact-modern-container">
+        <!-- Main Telegram Card -->
+        <div class="telegram-modern-card">
+            <div class="telegram-glow"></div>
+            <i class="fab fa-telegram-plane"></i>
+            <h2>Chat With Us on Telegram</h2>
+            <p>Fastest response • 24/7 Support • Order updates</p>
+            <a href="https://t.me/pureaxisclothing" target="_blank" class="telegram-modern-btn">
+                <i class="fab fa-telegram"></i> Message @pureaxisclothing
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <div class="telegram-stats">
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Happy Customers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5min</span>
+                    <span class="stat-label">Avg Response</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Contact Methods -->
+        <div class="contact-grid-modern">
+            <div class="contact-card-modern">
+                <div class="card-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Email Support</h3>
+                <p>support@pureaxis.com</p>
+                <p>orders@pureaxis.com</p>
+                <span class="card-tag">24h Response</span>
+            </div>
+            
+            <div class="contact-card-modern">
+                <div class="card-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>@pureaxis_clothing</p>
+                <p>DM for inquiries</p>
+                <span class="card-tag">Follow Us</span>
+            </div>
+            
+            <div class="contact-card-modern">
+                <div class="card-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3>WhatsApp</h3>
+                <p>+855 12 345 678</p>
+                <p>Click to chat</p>
+                <span class="card-tag">Quick Chat</span>
+            </div>
+            
+            <div class="contact-card-modern">
+                <div class="card-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Visit Us</h3>
+                <p>Phnom Penh, Cambodia</p>
+                <p>By appointment only</p>
+                <span class="card-tag">📍 Main Office</span>
+            </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="hours-card">
+            <i class="fas fa-clock"></i>
+            <h3>Business Hours</h3>
+            <div class="hours-grid">
+                <span>Monday - Friday:</span>
+                <span>9:00 AM - 8:00 PM</span>
+                <span>Saturday:</span>
+                <span>10:00 AM - 6:00 PM</span>
+                <span>Sunday:</span>
+                <span>Closed (Telegram available)</span>
+            </div>
+        </div>
+    </div>
+
+        <!-- Back to Home Button (Bottom) -->
+    <div style="text-align: center; padding: 1rem 1rem 2rem 1rem;">
+        <a href="index.html" class="back-home-btn-bottom" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #0066ff, #00ff88); padding: 12px 30px; border-radius: 50px; color: #0a0a0a; text-decoration: none; font-weight: bold; transition: 0.3s;">
+            <i class="fas fa-home"></i> Back to Homepage
+        </a>
+    </div>
+
+    <canvas id="mouseTrail"></canvas>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'j') {
+                e.preventDefault();
+                window.open('admin.html', '_blank');
+            }
+        });
+    </script>
+   <script src="skeleton-loader.js"></script>
+<script src="splash.js"></script>
+
+</body>
+</html>
